@@ -1,0 +1,30 @@
+{% extends 'dashboard.html' %}
+
+{%block content%}
+
+  <h2 class="fw-bold text-center mb-4">Meta Description Checker</h2>
+
+  <form method="POST" class="mb-4">
+    {% csrf_token %}
+    <div class="input-group">
+      <input type="text" class="form-control shadow-none" name="url" placeholder="Enter website URL" required>
+      <button class="btn btn-danger fw-semibold" type="submit">Check Meta</button>
+    </div>
+  </form>
+
+  {% if report %}
+  <div class="card shadow-sm p-3 bg-danger text-white">
+    <h5 class="fw-bold">Meta Description</h5>
+    <p><strong>Status:</strong> {{ report.meta_status }}</p>
+    <p><strong>Content:</strong> {{ report.meta_description }}</p>
+
+    {% if report.meta_suggestion %}
+    <div class="alert alert-light mt-3">
+      <strong>Suggestion:</strong>
+      <pre>{{ report.meta_suggestion }}</pre>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+{%endblock%}
+

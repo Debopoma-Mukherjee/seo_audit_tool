@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SEO Audit Tool</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand nav-link" href="{% url 'home'%}">SEO Audit Tool</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'title_checker' %}"">Title Checker</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'meta_checker' %}">Meta Description Checker</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'h1_checker' %}">H1 Checker</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'images_checker' %}">Images ALT Checker</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Sidebar -->
+      <nav class="col-md-2 d-md-block bg-danger vh-100 p-3">
+        <h5 class="text-white text-center mb-4">Menu</h5>
+        <ul class="nav nav-pills flex-column mb-auto">
+          <li class="nav-item mb-2">
+            <a href="{% url 'home' %}"" class="nav-link text-white fw-semibold border-bottom border-white pb-2">Home</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="{% url 'title_checker' %}"" class="nav-link text-white fw-semibold border-bottom border-white pb-2">Title Checker</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="{% url 'meta_checker' %}" class="nav-link text-white fw-semibold border-bottom border-white pb-2">Meta Description Checker</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="{% url 'h1_checker' %}" class="nav-link text-white fw-semibold border-bottom border-white pb-2">H1 Checker</a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'images_checker' %}" class="nav-link text-white fw-semibold">Images ALT Checker</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Main content -->
+      <main class="col-md-10 ms-sm-auto px-4 py-4">
+        {% block content %}
+        <h2 class="mb-4 text-center fw-bold">SEO Audit Tool</h2>
+        <form method="POST" class="mb-4">
+          {% csrf_token %}
+          <div class="input-group">
+            <input type="text" class="form-control shadow-none" name="url" placeholder="Enter website URL" required>
+            <button class="btn btn-danger fw-semibold" type="submit">Check Audit</button>
+          </div>
+        </form>
+        {% if report %}
+        <div class="p-3 bg-danger text-white rounded">
+        <h4 class="mb-3 text-center fw-bold">SEO Report</h4>
+
+        {% if report.error %}
+        <div class="alert alert-danger">{{ report.error }}</div>
+        {% else %}
+        <div class="fs-6">
+        <p><strong>Title:</strong> {{ report.title_status }} </p>
+        <p><strong>Meta Description:</strong> {{ report.meta_status }} </p>
+        <p><strong>H1 Tags:</strong> {{ report.h1_status }}</p>
+        <p><strong>Images without ALT:</strong> {{ report.images_status }}</p>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+        
+
+      {% endblock %}
+      </main>
+        <!-- Footer -->
+        <footer class="bg-dark text-white text-center py-3 ">
+        <div class="container">
+          <p class="mb-1">&copy; 2025 SEO Audit Tool| All Rights Reserved.</p>
+          <p class="small mb-0">
+            <a href="https://arsisbrandtech.com/" class="link-light me-3" target="_blank">Inspired by Arsis BrandTech</a>
+            <a href="https://arsisbrandtech.com/branding-strategy/" class="link-light me-3" target="_blank">Strategic Branding Link</a>
+            <a href="https://arsisbrandtech.com/development-services/" class="link-light me-3" target="_blank">Development Solution Link</a>
+            <a href="https://arsisbrandtech.com/testing-support/" class="link-light me-3" target="_blank">QA & Testing Support</a>
+            <a href="https://digitechmarkethics.com/about-us/" class="link-light me-3" target="_blank">Digital Transformation</a>
+            <a href="https://digitechmarkethics.com/content-creation-in-digital-marketing-choosing-the-right-platforms-for-your-brand/" class="link-light" target="_blank">Content Marketing Link</a>
+          </p>
+
+        </div>
+       </footer>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
